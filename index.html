@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Dataset Preprocessing and Machine Learning Platform</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">AI</div>
+            <div>
+                <h2>ML Workbench</h2>
+                <span>Machine Learning Studio</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKFLOW</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-step="dataset">
+                <span class="nav-number">01</span>
+                <span>Upload Dataset</span>
+            </button>
+
+            <button class="nav-item" data-step="explore">
+                <span class="nav-number">02</span>
+                <span>Explore Dataset</span>
+            </button>
+
+            <button class="nav-item" data-step="preprocess">
+                <span class="nav-number">03</span>
+                <span>Preprocessing</span>
+            </button>
+
+            <button class="nav-item" data-step="model">
+                <span class="nav-number">04</span>
+                <span>Select Model</span>
+            </button>
+
+            <button class="nav-item" data-step="train">
+                <span class="nav-number">05</span>
+                <span>Train Model</span>
+            </button>
+
+            <button class="nav-item" data-step="evaluate">
+                <span class="nav-number">06</span>
+                <span>Evaluate Model</span>
+            </button>
+
+            <button class="nav-item" data-step="predict">
+                <span class="nav-number">07</span>
+                <span>Make Prediction</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            System Ready
+            <span>v1.0</span>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-subtitle">MACHINE LEARNING WORKSPACE</p>
+                <h2 id="breadcrumb">Upload Dataset</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="online-status">
+                    <span></span>
+                    Online
+                </div>
+                <div class="profile-avatar">ML</div>
+            </div>
+        </header>
+
+
+        <div class="workspace">
+
+
+            <!-- STEP 1: UPLOAD DATASET -->
+
+            <section class="page-section active" id="dataset">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 01</span>
+                        <h1>Upload Dataset</h1>
+                        <p>Select a CSV dataset to get started with your machine learning workflow.</p>
+                    </div>
+                </div>
+
+                <div class="content-card upload-card">
+
+                    <div class="section-title">
+                        <div>
+                            <h3>Upload Your Dataset</h3>
+                            <p>Import your data into the ML Workbench.</p>
+                        </div>
+                        <span class="file-tag">CSV FILE</span>
+                    </div>
+
+                    <div class="drop-area" id="dropArea">
+
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <path d="M12 16V4"></path>
+                                <path d="M7 9l5-5 5 5"></path>
+                                <path d="M4 16v4h16v-4"></path>
+                            </svg>
+                        </div>
+
+                        <h3>Drag and drop your CSV file here</h3>
+                        <p>or browse files from your computer</p>
+
+                        <label for="dataset" class="browse-btn">Browse Files</label>
+                        <input type="file" id="dataset" accept=".csv">
+
+                        <div class="file-info">Maximum file size: 50 MB</div>
+
+                    </div>
+
+                    <div id="message" class="message"></div>
+
+                    <button class="primary-btn" id="uploadBtn">
+                        Upload Dataset
+                    </button>
+
+                </div>
+
+                <div class="bottom-navigation upload-navigation">
+                    <button class="next-btn" data-next="explore">
+                        Continue to Exploration →
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 2: EXPLORE DATASET -->
+
+            <section class="page-section" id="explore">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 02</span>
+                        <h1>Explore Dataset</h1>
+                        <p>Understand your dataset through statistics and data previews.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">▤</div>
+                        <p>Total Rows</p>
+                        <h2 id="rowCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▥</div>
+                        <p>Total Columns</p>
+                        <h2 id="columnCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">#</div>
+                        <p>Numeric Columns</p>
+                        <h2 id="numericCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">Aa</div>
+                        <p>Categorical Columns</p>
+                        <h2 id="categoricalCount">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="section-title">
+                        <div>
+                            <h3>Dataset Preview</h3>
+                            <p>First five rows of your uploaded dataset.</p>
+                        </div>
+                        <span class="file-tag">DATA PREVIEW</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="previewTable">
+                            <thead>
+                                <tr>
+                                    <th>Upload a dataset to view its contents</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="dataset">← Previous</button>
+                    <span>Step 2 of 7</span>
+                    <button class="next-btn" data-next="preprocess">Continue →</button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 3: PREPROCESSING -->
+
+            <section class="page-section" id="preprocess">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 03</span>
+                        <h1>Data Preprocessing</h1>
+                        <p>Clean and prepare your dataset before training your model.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="section-title">
+                        <div>
+                            <h3>Preprocessing Configuration</h3>
+                            <p>Choose how your dataset should be processed.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-grid">
+
+                        <div class="setting-item">
+                            <label for="missingValues">Missing Values</label>
+                            <p>Choose how to handle missing data.</p>
+
+                            <select id="missingValues">
+                                <option value="mean">Fill with Mean</option>
+                                <option value="median">Fill with Median</option>
+                                <option value="most_frequent">Most Frequent</option>
+                                <option value="drop">Drop Missing Rows</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="duplicates">Duplicate Values</label>
+                            <p>Manage duplicate records.</p>
+
+                            <select id="duplicates">
+                                <option value="remove">Remove Duplicates</option>
+                                <option value="keep">Keep Duplicates</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label for="scaling">Feature Scaling</label>
+                            <p>Normalize numerical features.</p>
+
+                            <select id="scaling">
+                                <option value="standard">Standard Scaling</option>
+                                <option value="minmax">Min-Max Scaling</option>
+                                <option value="none">No Scaling</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="primary-btn" id="preprocessBtn">
+                        Apply Preprocessing →
+                    </button>
+
+                    <div id="preprocessMessage" class="message"></div>
+
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="explore">← Previous</button>
+                    <span>Step 3 of 7</span>
+                    <button class="next-btn" data-next="model">Continue →</button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 4: SELECT MODEL -->
+
+            <section class="page-section" id="model">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 04</span>
+                        <h1>Select Machine Learning Model</h1>
+                        <p>Choose the algorithm you want to use for your dataset.</p>
+                    </div>
+                </div>
+
+                <div class="model-grid">
+
+                    <label class="model-card selected">
+                        <input type="radio" name="model" value="random_forest" checked>
+                        <div class="model-icon">🌳</div>
+                        <h3>Random Forest</h3>
+                        <p>Combines multiple decision trees for reliable classification.</p>
+                        <span class="model-category">ENSEMBLE LEARNING</span>
+                    </label>
+
+                    <label class="model-card">
+                        <input type="radio" name="model" value="decision_tree">
+                        <div class="model-icon">🌿</div>
+                        <h3>Decision Tree</h3>
+                        <p>Uses decision rules to classify data into different categories.</p>
+                        <span class="model-category">TREE-BASED</span>
+                    </label>
+
+                    <label class="model-card">
+                        <input type="radio" name="model" value="logistic_regression">
+                        <div class="model-icon">📊</div>
+                        <h3>Logistic Regression</h3>
+                        <p>Predicts class probabilities using a statistical approach.</p>
+                        <span class="model-category">LINEAR MODEL</span>
+                    </label>
+
+                    <label class="model-card">
+                        <input type="radio" name="model" value="knn">
+                        <div class="model-icon">🎯</div>
+                        <h3>K-Nearest Neighbors</h3>
+                        <p>Classifies data based on its closest neighboring samples.</p>
+                        <span class="model-category">INSTANCE-BASED</span>
+                    </label>
+
+                </div>
+
+                <div class="content-card target-card">
+                    <h3>Target Column</h3>
+                    <p>Select the column your model should learn to predict.</p>
+
+                    <select id="targetColumn">
+                        <option value="">Upload a dataset first</option>
+                    </select>
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="preprocess">← Previous</button>
+                    <span>Step 4 of 7</span>
+                    <button class="next-btn" data-next="train">Continue →</button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 5: TRAIN MODEL -->
+
+            <section class="page-section" id="train">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 05</span>
+                        <h1>Train Machine Learning Model</h1>
+                        <p>Configure your training settings and start model training.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="section-title">
+                        <div>
+                            <h3>Training Configuration</h3>
+                            <p>Set the training and testing data ratio.</p>
+                        </div>
+                    </div>
+
+                    <div class="setting-item train-setting">
+                        <label for="trainSize">Training Data Percentage</label>
+
+                        <select id="trainSize">
+                            <option value="0.7">70% Training / 30% Testing</option>
+                            <option value="0.8" selected>80% Training / 20% Testing</option>
+                            <option value="0.9">90% Training / 10% Testing</option>
+                        </select>
+                    </div>
+
+                    <div class="training-info">
+                        <div>
+                            <span class="info-label">Selected Algorithm</span>
+                            <strong id="selectedModelName">Random Forest</strong>
+                        </div>
+
+                        <div>
+                            <span class="info-label">Training Status</span>
+                            <strong id="trainingStatus">Not Started</strong>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" id="trainBtn">
+                        Start Model Training →
+                    </button>
+
+                    <div id="trainingMessage" class="message"></div>
+
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="model">← Previous</button>
+                    <span>Step 5 of 7</span>
+                    <button class="next-btn" data-next="evaluate">Continue →</button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 6: EVALUATION -->
+
+            <section class="page-section" id="evaluate">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 06</span>
+                        <h1>Model Evaluation</h1>
+                        <p>Analyze your trained model's performance using evaluation metrics.</p>
+                    </div>
+                </div>
+
+                <div class="evaluation-grid">
+
+                    <div class="metric-card">
+                        <span>Accuracy</span>
+                        <h2 id="accuracy">--%</h2>
+                        <p>Overall correct predictions</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Precision</span>
+                        <h2 id="precision">--%</h2>
+                        <p>Correct positive predictions</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>Recall</span>
+                        <h2 id="recall">--%</h2>
+                        <p>Actual positives identified</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <span>F1 Score</span>
+                        <h2 id="f1score">--%</h2>
+                        <p>Balance of precision and recall</p>
+                    </div>
+
+                </div>
+
+                <div class="content-card evaluation-note">
+                    <div class="note-icon">✓</div>
+                    <div>
+                        <h3>Model Performance</h3>
+                        <p id="evaluationMessage">Train your model to see its evaluation results here.</p>
+                    </div>
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="train">← Previous</button>
+                    <span>Step 6 of 7</span>
+                    <button class="next-btn" data-next="predict">Continue →</button>
+                </div>
+
+            </section>
+
+
+            <!-- STEP 7: PREDICTION -->
+
+            <section class="page-section" id="predict">
+
+                <div class="page-heading">
+                    <div>
+                        <span class="step-tag">STEP 07</span>
+                        <h1>Make Predictions</h1>
+                        <p>Enter new data to generate predictions using your trained model.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="section-title">
+                        <div>
+                            <h3>Prediction Input</h3>
+                            <p>Provide values for the selected model's input features.</p>
+                        </div>
+                    </div>
+
+                    <div id="predictionInputs" class="prediction-grid">
+                        <p class="empty-message">Train your model first to generate prediction fields.</p>
+                    </div>
+
+                    <button class="primary-btn" id="predictBtn">
+                        Generate Prediction →
+                    </button>
+
+                    <div id="predictionResult" class="prediction-result">
+                        <span>Prediction Result</span>
+                        <h2>Waiting for input...</h2>
+                    </div>
+
+                </div>
+
+                <div class="bottom-navigation">
+                    <button class="back-btn" data-next="evaluate">← Previous</button>
+                    <span>Step 7 of 7</span>
+                    <button class="restart-btn" data-next="dataset">Start Again ↻</button>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
